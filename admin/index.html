@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard · Moiz Malik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-card">
+            <div class="sidebar-header">
+                <img src="../assets/logo.png" alt="Logo" class="admin-logo-small">
+                <h3>Admin Panel</h3>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="active" data-tab="portfolio"><i class="fas fa-video"></i> Portfolio</a></li>
+                <li><a href="#" data-tab="skills"><i class="fas fa-magic"></i> Skills</a></li>
+                <li><a href="#" data-tab="services"><i class="fas fa-concierge-bell"></i> Services</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar glass-card">
+                <h2>Dashboard</h2>
+                <div class="user-info">
+                    <span id="userEmail">Loading...</span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Portfolio Tab -->
+                <section id="portfolio-tab" class="tab-content active">
+                    <div class="section-header">
+                        <h3>Manage Portfolio</h3>
+                        <button class="btn primary-btn" id="addPortfolioBtn"><i class="fas fa-plus"></i> Add New</button>
+                    </div>
+                    <div class="table-container glass-card">
+                        <table id="portfolioTable">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Video Path/URL</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Other tabs like skills can go here in the future -->
+                <section id="skills-tab" class="tab-content hide">
+                    <div class="section-header">
+                        <h3>Manage Skills</h3>
+                    </div>
+                    <p>Coming Soon...</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Portfolio Modal -->
+    <div id="portfolioModal" class="modal hide">
+        <div class="modal-content glass-card">
+            <h3 id="modalTitle">Add Portfolio Item</h3>
+            <form id="portfolioForm">
+                <input type="hidden" id="editId">
+                <div class="input-group">
+                    <label>Project Title</label>
+                    <input type="text" id="pTitle" required placeholder="e.g. Video Project 1">
+                </div>
+                <div class="input-group">
+                    <label>Upload Video / Image</label>
+                    <input type="file" id="pVidFile" accept="video/*,image/*">
+                </div>
+                <div class="input-group" style="margin-top:10px;">
+                    <label>OR Existing URL/Path</label>
+                    <input type="text" id="pVidUrl" placeholder="e.g. assets/videos/1.mp4">
+                    <small style="color:var(--text-secondary); display:block; margin-top:5px;">If you upload a file, it will override this URL.</small>
+                </div>
+                <div class="modal-actions" style="margin-top:20px;">
+                    <button type="button" class="btn cancel-btn" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn primary-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
